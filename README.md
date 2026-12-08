@@ -10,25 +10,25 @@ This repository contains the open-source client pieces: the **MCP server**, the 
 
 The hosted MCP server needs no install. Add it, log in to desk2app in the browser window that opens (OAuth), then ask: *"Make my app available on mobile with desk2app."*
 
-**Claude (claude.ai, Desktop) and ChatGPT:** add a custom connector with the URL `https://desk2app.digeo.nl/mcp`.
+**Claude (claude.ai, Desktop) and ChatGPT:** add a custom connector with the URL `https://desk2app.com/mcp`.
 
 ```bash
-claude mcp add --transport http desk2app https://desk2app.digeo.nl/mcp
+claude mcp add --transport http desk2app https://desk2app.com/mcp
 ```
 
 Cursor (`.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "desk2app": { "url": "https://desk2app.digeo.nl/mcp" } } }
+{ "mcpServers": { "desk2app": { "url": "https://desk2app.com/mcp" } } }
 ```
 
 VS Code (`.vscode/mcp.json`):
 
 ```json
-{ "servers": { "desk2app": { "type": "http", "url": "https://desk2app.digeo.nl/mcp" } } }
+{ "servers": { "desk2app": { "type": "http", "url": "https://desk2app.com/mcp" } } }
 ```
 
-It is listed in the official MCP Registry as `nl.digeo.desk2app/mcp` and on [Glama](https://glama.ai/mcp/connectors/nl.digeo.desk2app/mcp), where you can browse its tools and test it with the [MCP Inspector](https://glama.ai/mcp/inspector). More clients (Codex, Windsurf, Lovable, Bolt, Replit): [docs/mcp.md](docs/mcp.md).
+It is listed in the official MCP Registry as `com.desk2app/mcp` and on [Glama](https://glama.ai/mcp/connectors/nl.digeo.desk2app/mcp), where you can browse its tools and test it with the [MCP Inspector](https://glama.ai/mcp/inspector). More clients (Codex, Windsurf, Lovable, Bolt, Replit): [docs/mcp.md](docs/mcp.md).
 
 The assistant registers your web app, verifies your domain, adds a "Connect mobile app" button (QR code) and sends a test notification. You never paste API keys into the chat.
 

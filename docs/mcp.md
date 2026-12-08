@@ -14,14 +14,14 @@ https://desk2app.digeo.nl/mcp
 
 Transport: Streamable HTTP. After adding it, ask your assistant: *"Make my app available on mobile with desk2app."*
 
-Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=desk2app) as `nl.digeo.desk2app/mcp` and on [Glama](https://glama.ai/mcp/connectors/nl.digeo.desk2app/mcp).
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=desk2app) as `com.desk2app/mcp` and on [Glama](https://glama.ai/mcp/connectors/nl.digeo.desk2app/mcp).
 
 ## Claude and ChatGPT
 
 In claude.ai or the Claude app: **Settings → Connectors → Add custom connector**. In ChatGPT: add a custom connector in developer mode. Use this URL:
 
 ```
-https://desk2app.digeo.nl/mcp
+https://desk2app.com/mcp
 ```
 
 You log in to desk2app in the window that opens and approve access. That's it.
