@@ -28,7 +28,7 @@ VS Code (`.vscode/mcp.json`):
 { "servers": { "desk2app": { "type": "http", "url": "https://desk2app.digeo.nl/mcp" } } }
 ```
 
-It is listed in the official MCP Registry as `nl.digeo.desk2app/mcp`. More clients (Codex, Windsurf, Lovable, Bolt, Replit): [docs/mcp.md](docs/mcp.md).
+It is listed in the official MCP Registry as `nl.digeo.desk2app/mcp` and on [Glama](https://glama.ai/mcp/connectors/nl.digeo.desk2app/mcp), where you can browse its tools and test it with the [MCP Inspector](https://glama.ai/mcp/inspector). More clients (Codex, Windsurf, Lovable, Bolt, Replit): [docs/mcp.md](docs/mcp.md).
 
 The assistant registers your web app, verifies your domain, adds a "Connect mobile app" button (QR code) and sends a test notification. You never paste API keys into the chat.
 
