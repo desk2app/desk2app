@@ -1,0 +1,62 @@
+# desk2app
+
+**Put the web apps you build with AI on your phone.** desk2app is one iOS app (iPhone and iPad) for web software built with Claude Code, Cursor, Codex, Lovable, Bolt, Replit or Base44: every web app becomes a tile, push notifications deep-link to the right page, and AI-agent actions can be approved with Face ID.
+
+[Download on the App Store](https://apps.apple.com/app/desk2app/id6843775882) · [Website and docs](https://desk2app.com) · [MCP server](https://desk2app.com/docs/mcp) · [llms.txt](https://desk2app.com/llms.txt)
+
+This repository contains the open-source client pieces: the **MCP server**, the **TypeScript SDK**, the docs and an example app. The desk2app API and the mobile app are hosted by DIGEO.
+
+## Set it up with your AI assistant (MCP)
+
+The hosted MCP server needs no install. Add it, log in to desk2app in the browser window that opens (OAuth), then ask: *"Make my app available on mobile with desk2app."*
+
+**Claude (claude.ai, Desktop) and ChatGPT:** add a custom connector with the URL `https://desk2app.digeo.nl/mcp`.
+
+```bash
+claude mcp add --transport http desk2app https://desk2app.digeo.nl/mcp
+```
+
+Cursor (`.cursor/mcp.json`):
+
+```json
+{ "mcpServers": { "desk2app": { "url": "https://desk2app.digeo.nl/mcp" } } }
+```
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{ "servers": { "desk2app": { "type": "http", "url": "https://desk2app.digeo.nl/mcp" } } }
+```
+
+It is listed in the official MCP Registry as `nl.digeo.desk2app/mcp`. More clients (Codex, Windsurf, Lovable, Bolt, Replit): [docs/mcp.md](docs/mcp.md).
+
+The assistant registers your web app, verifies your domain, adds a "Connect mobile app" button (QR code) and sends a test notification. You never paste API keys into the chat.
+
+## What you get
+
+- **One app for all your web apps**: no Xcode, no App Store review per project. Web apps load directly from your own server (verified domain, https).
+- **Push notifications that deep-link**: one API call; tapping opens the exact page (an order, a lead, a failed job).
+- **Face ID approvals**: your AI agent asks first ("Send this quote?"), you approve on your phone, your app gets a signed webhook.
+- **Pairing by QR code, link or code**.
+
+## REST / SDK
+
+```ts
+import { Desk2App } from './packages/sdk/src/index.ts';
+const d2a = new Desk2App({ apiKey: process.env.DESK2APP_API_KEY! });
+await d2a.notifications.send({ userId: 'user_123', title: 'New lead', body: 'Acme BV', deepLink: '/leads/42' });
+```
+
+Full API: [docs/quickstart.md](docs/quickstart.md) and [OpenAPI](https://desk2app.digeo.nl/openapi.json). Never put the API key in frontend code.
+
+## Integrations
+
+[Lovable](docs/integrations/lovable.md) · [Bolt](docs/integrations/bolt.md) · [Replit](docs/integrations/replit.md) · [Base44](docs/integrations/base44.md) · [Claude Code](docs/integrations/claude-code.md) · [Cursor](docs/integrations/cursor.md) · [Codex](docs/integrations/codex.md)
+
+## Pricing
+
+Your first web app (portal) is free. See [desk2app.com/pricing](https://desk2app.com/pricing).
+
+## About
+
+Made by [DIGEO](https://digeo.nl), the Netherlands. Security and privacy: [docs/security.md](docs/security.md). Contact: info@digeo.nl.

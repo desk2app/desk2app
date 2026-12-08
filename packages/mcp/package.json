@@ -1,0 +1,12 @@
+{
+  "name": "@desk2app/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for desk2app: let Claude Code, Codex, Cursor or any MCP client make your AI-built software available on mobile (projects, domain verification, pairing, push notifications, approvals).",
+  "type": "module",
+  "mcpName": "io.github.desk2app/mcp",
+  "bin": { "desk2app-mcp": "src/index.ts" },
+  "main": "src/index.ts",
+  "license": "MIT",
+  "scripts": { "start": "tsx src/index.ts", "test": "vitest run" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.2", "zod": "^3.25.0" }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "nl.digeo.desk2app/mcp",
+  "title": "desk2app",
+  "description": "Put AI-built web apps on iOS: push notifications that deep-link, Face ID approvals, QR pairing.",
+  "version": "1.0.0",
+  "websiteUrl": "https://desk2app.digeo.nl",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://desk2app.digeo.nl/mcp",
+      "headers": [
+        { "name": "Authorization", "description": "Bearer <desk2app API token from https://desk2app.digeo.nl/dashboard>; optional: without it, use the login tool and approve in the browser", "isRequired": false, "isSecret": true }
+      ]
+    }
+  ]
+}

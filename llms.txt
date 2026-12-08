@@ -1,0 +1,32 @@
+# desk2app
+
+> desk2app makes web software built with AI tools (Claude Code, Codex, Cursor, Lovable, Bolt, Replit, Base44) available in one iOS/Android app: users open your web apps on their phone, get push notifications that deep-link to the right page, and approve AI-agent actions with Face ID. Integrate through the hosted MCP server (https://desk2app.digeo.nl/mcp) or the REST API.
+
+Status (December 2026): beta. The API, MCP server and dashboard are live. The iOS app (iPhone and iPad, iOS 16.4+) is live on the App Store: https://apps.apple.com/app/desk2app/id6843775882. Android is coming. The TypeScript SDK (@desk2app/sdk) is not on npm yet, so use the REST API.
+
+## Docs
+- [Quickstart](https://desk2app.digeo.nl/docs/quickstart.md): setup via MCP or REST, pairing, notifications, approvals, webhooks
+- [MCP server](https://desk2app.digeo.nl/docs/mcp.md): one-line setup for Claude Code, Cursor, VS Code, Windsurf, Codex; tool list
+- [OpenAPI spec](https://desk2app.digeo.nl/openapi.json): full REST API
+
+## Integrations
+- [Lovable](https://desk2app.digeo.nl/integrations/lovable.md)
+- [Bolt](https://desk2app.digeo.nl/integrations/bolt.md)
+- [Replit](https://desk2app.digeo.nl/integrations/replit.md)
+- [Base44](https://desk2app.digeo.nl/integrations/base44.md)
+- [Claude Code](https://desk2app.digeo.nl/integrations/claude-code.md)
+- [Cursor](https://desk2app.digeo.nl/integrations/cursor.md)
+- [Codex](https://desk2app.digeo.nl/integrations/codex.md)
+
+## Key facts
+- One app for all portals: no separate app per customer, no App Store review per project
+- Portals load directly from the customer's own server (verified domain, https)
+- Pairing: QR code, pasted link or code, a link inside the portal, or a code from the app given to an AI assistant
+- Notification statuses are honest: accepted, sent_to_provider, delivered_to_provider, received, opened
+- Pricing: free during beta; the first portal stays free
+- Never put the API key in frontend code; never put sensitive data in notification text
+
+## More
+- [Security and privacy](https://desk2app.digeo.nl/security.md)
+- [Pricing](https://desk2app.digeo.nl/pricing.md)
+- [About](https://desk2app.digeo.nl/about.md): made by DIGEO, the Netherlands

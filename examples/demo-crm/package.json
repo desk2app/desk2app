@@ -1,0 +1,9 @@
+{
+  "name": "@desk2app/demo-crm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Example CRM showing a complete desk2app integration (pairing, notifications with deep links, Face ID approvals via webhook).",
+  "scripts": { "dev": "tsx watch --env-file-if-exists=.env server.ts", "start": "tsx --env-file-if-exists=.env server.ts" },
+  "dependencies": { "@desk2app/sdk": "*", "@fastify/cookie": "^11.0.0", "@fastify/formbody": "^8.0.0", "fastify": "^5.2.0", "qrcode": "^1.5.4" }
+}
