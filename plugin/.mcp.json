@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "desk2app": { "type": "http", "url": "https://desk2app.com/mcp" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "desk2app",
+  "description": "Put the web apps you build with AI on iPhone/iPad: push notifications with deep links, Face ID approvals for AI-agent actions, MCP server and TypeScript SDK.",
+  "folders": ["docs", "packages/sdk", "packages/mcp"],
+  "excludeFolders": ["examples", "node_modules"],
+  "rules": [
+    "Never put DESK2APP_API_KEY in frontend code; keep it server-side in .env.",
+    "Deep links must be paths on the verified domain of the project.",
+    "Verify approval webhooks with verifyWebhook(rawBody, signatureHeader, secret) before acting.",
+    "The hosted MCP server is https://desk2app.com/mcp and uses OAuth; no API key in chat."
+  ]
+}

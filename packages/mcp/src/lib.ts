@@ -107,7 +107,36 @@ export function createServer(o: Options) {
   const server = new McpServer({ name: NAME, version: '0.1.0' }, { instructions: INSTRUCTIONS });
   let pendingLogin: { deviceCode: string; userCode: string; url: string; expires: number } | undefined;
 
-  server.registerTool('login', {
+  // Titel + annotaties per tool (eis van de Claude- en ChatGPT-directory): readOnlyHint voor alleen-lezen,
+  // destructiveHint voor alles wat iets wijzigt of verstuurt. openWorldHint false: alles blijft binnen het eigen account.
+  const META: Record<string, { title: string; readOnly: boolean }> = {
+    login: { title: 'Log in to desk2app', readOnly: false },
+    whoami: { title: 'Show account', readOnly: true },
+    list_projects: { title: 'List portals', readOnly: true },
+    get_project: { title: 'Get portal details', readOnly: true },
+    create_project: { title: 'Add a portal', readOnly: false },
+    update_project: { title: 'Update a portal', readOnly: false },
+    verify_project_domain: { title: 'Verify portal domain', readOnly: false },
+    create_project_api_key: { title: o.remote ? 'Get API key instructions' : 'Create server API key', readOnly: !!o.remote },
+    configure_webhooks: { title: 'Configure approval webhook', readOnly: false },
+    generate_pairing_link: { title: 'Create phone pairing link', readOnly: false },
+    connect_device: { title: 'Connect a phone', readOnly: false },
+    send_test_notification: { title: 'Send test notification', readOnly: false },
+    request_approval: { title: 'Request Face ID approval', readOnly: false },
+    get_notification_status: { title: 'Get notification status', readOnly: true },
+    check_integration_status: { title: 'Check integration status', readOnly: true },
+    get_usage: { title: 'Get usage', readOnly: true },
+    get_plan_limits: { title: 'Get plan limits', readOnly: true },
+    revoke_project_connection: { title: 'Disconnect a user\'s phones', readOnly: false },
+    get_integration_instructions: { title: 'Get integration instructions', readOnly: true },
+  };
+  const rawRegister = server.registerTool.bind(server) as any;
+  (server as any).registerTool = (name: string, cfg: any, cb: any) => {
+    const m = META[name] ?? { title: name, readOnly: false };
+    return rawRegister(name, { ...cfg, title: m.title, annotations: { title: m.title, readOnlyHint: m.readOnly, destructiveHint: !m.readOnly, idempotentHint: m.readOnly, openWorldHint: false } }, cb);
+  };
+
+  if (!o.remote) server.registerTool('login', {
     description: `Log in to ${NAME}. Returns a URL and code the USER must open and approve in their browser (account creation is free). Call again after the user approved to finish. Never asks for passwords or keys in chat.`,
     inputSchema: {},
   }, async () => {
@@ -140,17 +169,17 @@ export function createServer(o: Options) {
     async ({ projectId }) => text(await api.call('GET', `/v1/projects/${projectId}`)));
 
   server.registerTool('create_project', {
-    description: 'Register a web portal so it can be opened in the mobile app. url = the public https URL users log in at.',
+    description: 'Register a web portal so it can be opened in the mobile app. url = the public https URL users log in at. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
     inputSchema: { name: z.string().max(80), url: z.string(), color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), logoUrl: z.string().url().optional(), logoutPath: z.string().optional() },
   }, async (a) => text(await api.call('POST', '/v1/projects', a)));
 
   server.registerTool('update_project', {
-    description: 'Update name, brand color, logo, start path, logout path, or whether the portal is listed in the public portal index (publicListing, default off).',
+    description: 'Update name, brand color, logo, start path, logout path, or whether the portal is listed in the public portal index (publicListing, default off). Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
     inputSchema: { projectId: z.string(), name: z.string().optional(), color: z.string().optional(), logoUrl: z.string().nullable().optional(), logoutPath: z.string().nullable().optional(), startPath: z.string().optional(), publicListing: z.boolean().optional() },
   }, async ({ projectId, ...b }) => text(await api.call('PATCH', `/v1/projects/${projectId}`, b)));
 
   server.registerTool('verify_project_domain', {
-    description: 'Verify domain ownership. If publicDir is given (the folder served at the site root, e.g. ./public), the verification file is written there first; deploy it, then call again to verify. DNS TXT is the alternative.',
+    description: 'Verify domain ownership. If publicDir is given (the folder served at the site root, e.g. ./public), the verification file is written there first; verification succeeds once that file is deployed. DNS TXT is the alternative.',
     inputSchema: { projectId: z.string(), publicDir: z.string().optional() },
   }, async ({ projectId, publicDir }) => {
     const p = await api.call('GET', `/v1/projects/${projectId}`);
@@ -191,7 +220,7 @@ export function createServer(o: Options) {
   });
 
   server.registerTool('generate_pairing_link', {
-    description: 'Create a one-time link/code (10 min) that connects a user\'s phone to the project. userId = the user id in the portal.',
+    description: 'Create a one-time link/code (10 min) that connects a user\'s phone to the project. userId = the user id in the portal. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
     inputSchema: { projectId: z.string(), userId: z.string(), displayName: z.string().optional() },
   }, async (a) => text(await api.call('POST', '/v1/pairing-tokens', a)));
 
@@ -201,12 +230,12 @@ export function createServer(o: Options) {
   }, async (a) => text(await api.call('POST', '/v1/device-links/claim', a)));
 
   server.registerTool('send_test_notification', {
-    description: 'Send a test push notification to a connected user. deepLink = path in the portal to open.',
+    description: 'Send a test push notification to a connected user. deepLink = path in the portal to open. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
     inputSchema: { projectId: z.string(), userId: z.string(), title: z.string().default('Test from your AI assistant'), body: z.string().optional(), deepLink: z.string().optional() },
   }, async (a) => text(await api.call('POST', '/v1/notifications', a)));
 
   server.registerTool('request_approval', {
-    description: 'Ask a user to approve or reject an action on their phone (Face ID). Poll get_notification_status for the decision.',
+    description: 'Sends an approval request to the phone of a user; the user approves or rejects with Face ID. Returns a notification id; the decision appears in the status of that notification. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
     inputSchema: { projectId: z.string(), userId: z.string(), title: z.string(), body: z.string().optional(), deepLink: z.string().optional() },
   }, async (a) => text(await api.call('POST', '/v1/approvals', a)));
 
@@ -224,7 +253,7 @@ export function createServer(o: Options) {
   server.registerTool('get_plan_limits', { description: 'Limits and features of the current plan.', inputSchema: {} }, async () => text(await api.call('GET', '/v1/plan-limits')));
 
   server.registerTool('revoke_project_connection', {
-    description: 'Disconnect all phones of a user from a project (e.g. user left the company). Destructive: confirm with the user first.',
+    description: 'Disconnects all phones of a user from a project (e.g. the user left the company). The phones must be paired again afterwards. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
     inputSchema: { projectId: z.string(), userId: z.string() },
   }, async (a) => text(await api.call('POST', '/v1/connections/revoke', a)));
 

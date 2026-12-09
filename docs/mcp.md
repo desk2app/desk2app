@@ -75,6 +75,17 @@ You never paste a password or key into the chat. The first time your AI tool con
 
 For CI or unattended agents, you can send a token instead: `Authorization: Bearer <token>` or `X-API-Key: <token>`.
 
+## What the tools can do
+
+In plain words, on your own desk2app account:
+
+- **Send**: push notifications and Face ID approval requests to phones connected to your portal (`send_test_notification`, `request_approval`).
+- **Create and change**: add or update portals, verify a portal's domain, create one-time phone pairing links and connect a phone.
+- **Change access**: disconnect all phones of a user from a portal (`revoke_project_connection`); that user loses access in the app until they pair again.
+- **Read**: account, portals, notification status, integration checklist, usage, plan limits and setup instructions.
+
+The tools never pay, publish content, or delete your account or portals. Approvals always need Face ID on the phone.
+
 ## Tools
 
 | Tool | What it does |

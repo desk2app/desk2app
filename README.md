@@ -28,6 +28,13 @@ VS Code (`.vscode/mcp.json`):
 { "servers": { "desk2app": { "type": "http", "url": "https://desk2app.com/mcp" } } }
 ```
 
+**Claude Code plugin** (MCP server + skill in one step):
+
+```bash
+/plugin marketplace add desk2app/desk2app
+/plugin install desk2app@desk2app
+```
+
 It is listed in the official MCP Registry as `com.desk2app/mcp` and on [Glama](https://glama.ai/mcp/connectors/nl.digeo.desk2app/mcp), where you can browse its tools and test it with the [MCP Inspector](https://glama.ai/mcp/inspector). More clients (Codex, Windsurf, Lovable, Bolt, Replit): [docs/mcp.md](docs/mcp.md).
 
 The assistant registers your web app, verifies your domain, adds a "Connect mobile app" button (QR code) and sends a test notification. You never paste API keys into the chat.
