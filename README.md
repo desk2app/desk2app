@@ -10,7 +10,9 @@ This repository contains the open-source client pieces: the **MCP server**, the 
 
 The hosted MCP server needs no install. Add it, log in to desk2app in the browser window that opens (OAuth), then ask: *"Make my app available on mobile with desk2app."*
 
-**Claude (claude.ai, Desktop) and ChatGPT:** add a custom connector with the URL `https://desk2app.com/mcp`.
+**Claude (claude.ai, Desktop, mobile):** connect desk2app from the [Claude connector directory](https://claude.ai/directory/desk2app).
+
+**ChatGPT and other clients:** add a custom connector with the URL `https://desk2app.com/mcp`.
 
 ```bash
 claude mcp add --transport http desk2app https://desk2app.com/mcp
@@ -56,9 +58,14 @@ await d2a.notifications.send({ userId: 'user_123', title: 'New lead', body: 'Acm
 
 Full API: [docs/quickstart.md](docs/quickstart.md) and [OpenAPI](https://desk2app.digeo.nl/openapi.json). Never put the API key in frontend code.
 
+## Examples
+
+- [desk2app/examples](https://github.com/desk2app/examples): importable n8n workflow, cron script, Next.js, prompts for Lovable/Bolt/Replit, an `AGENTS.md` block.
+- [desk2app/notify-action](https://github.com/desk2app/notify-action): GitHub Action for push notifications and Face ID deploy approvals.
+
 ## Integrations
 
-[Lovable](docs/integrations/lovable.md) · [Bolt](docs/integrations/bolt.md) · [Replit](docs/integrations/replit.md) · [Base44](docs/integrations/base44.md) · [Claude Code](docs/integrations/claude-code.md) · [Cursor](docs/integrations/cursor.md) · [Codex](docs/integrations/codex.md)
+[Lovable](docs/integrations/lovable.md) · [Bolt](docs/integrations/bolt.md) · [Replit](docs/integrations/replit.md) · [Base44](docs/integrations/base44.md) · [Claude Code](docs/integrations/claude-code.md) · [Cursor](docs/integrations/cursor.md) · [Codex](docs/integrations/codex.md) · [n8n](docs/integrations/n8n.md) · [Zapier/Make](docs/integrations/zapier-make.md) · [GitHub Actions](docs/integrations/github-actions.md) · [cron](docs/integrations/cron.md)
 
 ## Pricing
 

@@ -99,6 +99,13 @@ Steps:
 8. send_test_notification and check_integration_status until "ready": true.
 
 Rules: never log or print API keys; userId = the portal's own user id; deep links must be paths on the verified domain.
+
+## Systems without a website (automations, scripts, scheduled jobs, AI agents)
+For n8n, Zapier, Make, GitHub Actions, cron jobs or an agent that has no web page of its own:
+1. create_project {name, type:"system"} — no url, no domain verification.
+2. The user creates a server key and connects their phone in the dashboard (project page → "Show pairing code"), or use generate_pairing_link {userId:"owner"}.
+3. POST /v1/notifications {title, body} — without userId it reaches everyone connected to the system. deepLink may be a full https URL (opens in the browser), e.g. the run or record in the other tool.
+4. Approvals: POST /v1/approvals {title, actions:[{id:"approve",label:"Approve"},{id:"reject",label:"Reject",destructive:true}]} → poll GET /v1/approvals/<id> until "decision" is set, or configure a webhook (any public https URL, e.g. an n8n webhook).
 `;
 
 export function createServer(o: Options) {
@@ -169,8 +176,8 @@ export function createServer(o: Options) {
     async ({ projectId }) => text(await api.call('GET', `/v1/projects/${projectId}`)));
 
   server.registerTool('create_project', {
-    description: 'Register a web portal so it can be opened in the mobile app. url = the public https URL users log in at. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
-    inputSchema: { name: z.string().max(80), url: z.string(), color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), logoUrl: z.string().url().optional(), logoutPath: z.string().optional() },
+    description: 'Register a project. type "portal" (default): a web app with a public https url that opens in the mobile app (url required, domain verification follows). type "system": an automation, script, scheduled job or AI agent without a website (n8n, Zapier, Make, GitHub Actions, cron); no url and no domain verification, it only sends notifications and approval requests. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
+    inputSchema: { name: z.string().max(80), type: z.enum(['portal', 'system']).optional(), url: z.string().optional(), color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), logoUrl: z.string().url().optional(), logoutPath: z.string().optional() },
   }, async (a) => text(await api.call('POST', '/v1/projects', a)));
 
   server.registerTool('update_project', {
@@ -230,13 +237,13 @@ export function createServer(o: Options) {
   }, async (a) => text(await api.call('POST', '/v1/device-links/claim', a)));
 
   server.registerTool('send_test_notification', {
-    description: 'Send a test push notification to a connected user. deepLink = path in the portal to open. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
-    inputSchema: { projectId: z.string(), userId: z.string(), title: z.string().default('Test from your AI assistant'), body: z.string().optional(), deepLink: z.string().optional() },
+    description: 'Send a test push notification to a connected user. deepLink = path in the portal to open (for a system: a full https URL, or leave empty). For a system, omit userId to reach everyone connected. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
+    inputSchema: { projectId: z.string(), userId: z.string().optional(), title: z.string().default('Test from your AI assistant'), body: z.string().optional(), deepLink: z.string().optional() },
   }, async (a) => text(await api.call('POST', '/v1/notifications', a)));
 
   server.registerTool('request_approval', {
-    description: 'Sends an approval request to the phone of a user; the user approves or rejects with Face ID. Returns a notification id; the decision appears in the status of that notification. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
-    inputSchema: { projectId: z.string(), userId: z.string(), title: z.string(), body: z.string().optional(), deepLink: z.string().optional() },
+    description: 'Sends an approval request to the phone of a user (for a system, omit userId to ask everyone connected; the first decision counts); the user approves or rejects with Face ID. Returns a notification id; the decision appears in the status of that notification. Uses the desk2app REST API (docs: https://desk2app.com/docs/quickstart).',
+    inputSchema: { projectId: z.string(), userId: z.string().optional(), title: z.string(), body: z.string().optional(), deepLink: z.string().optional() },
   }, async (a) => text(await api.call('POST', '/v1/approvals', a)));
 
   server.registerTool('get_notification_status', {

@@ -8,6 +8,13 @@ description: Add the desk2app MCP server to Claude Code with one command. Claude
 claude mcp add --transport http desk2app https://desk2app.digeo.nl/mcp
 ```
 
+Or install the **desk2app plugin** (MCP server plus a skill that knows the integration steps):
+
+```bash
+/plugin marketplace add desk2app/desk2app
+/plugin install desk2app@desk2app
+```
+
 Then, in your project: *"Make this app available on mobile with desk2app."*
 
 Claude will:

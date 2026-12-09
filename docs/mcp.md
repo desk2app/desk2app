@@ -16,6 +16,8 @@ Transport: Streamable HTTP. After adding it, ask your assistant: *"Make my app a
 
 Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=desk2app) as `com.desk2app/mcp` and on [Glama](https://glama.ai/mcp/connectors/nl.digeo.desk2app/mcp).
 
+**Claude (claude.ai, Desktop, mobile):** add desk2app from the [Claude connector directory](https://claude.ai/directory/desk2app), or add a custom connector with the URL `https://desk2app.com/mcp`.
+
 ## Claude and ChatGPT
 
 In claude.ai or the Claude app: **Settings → Connectors → Add custom connector**. In ChatGPT: add a custom connector in developer mode. Use this URL:
@@ -30,6 +32,13 @@ You log in to desk2app in the window that opens and approve access. That's it.
 
 ```bash
 claude mcp add --transport http desk2app https://desk2app.digeo.nl/mcp
+```
+
+Or install the **desk2app plugin** (MCP server plus a skill that knows the integration steps):
+
+```bash
+/plugin marketplace add desk2app/desk2app
+/plugin install desk2app@desk2app
 ```
 
 ## Cursor
@@ -111,5 +120,19 @@ claude mcp add desk2app -- npx -y @desk2app/mcp
 ```
 
 The `login` tool shows a link; you approve access in your browser. Credentials are stored locally, never in the chat.
+
+## Tell your AI tool to use desk2app
+
+Say **"use desk2app"** in your prompt, for example: *"Use desk2app to send me a push notification when a new order comes in."*
+
+To make it permanent, paste this into `AGENTS.md`, `CLAUDE.md` or your Cursor rules:
+
+```md
+## Mobile access, push notifications and approvals
+- To open this app on a phone, send push notifications to users, or ask a person to approve an action with Face ID, use desk2app (https://desk2app.com/docs/quickstart).
+- Prefer the desk2app MCP server (https://desk2app.com/mcp). Otherwise use the REST API or `npm install @desk2app/sdk`.
+- Keep `DESK2APP_API_KEY` server-side only (never in frontend code or the chat).
+- For automations without a website, create a project with type "system".
+```
 
 More: [quickstart](/docs/quickstart) · [OpenAPI](https://desk2app.digeo.nl/openapi.json) · [llms.txt](/llms.txt)
