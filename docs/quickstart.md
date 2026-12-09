@@ -31,7 +31,7 @@ The assistant logs in through your browser. You approve it there, so no key appe
 1. Create a free account at https://desk2app.digeo.nl/signup and add a project with your portal's https URL.
 2. Verify the domain: serve `/.well-known/desk2app-verify.txt` with the token from the dashboard (or add a DNS TXT record `_desk2app.<your-host>`).
 3. Create a server key and store it as `DESK2APP_API_KEY` in your server environment. **Never use it in frontend code.**
-4. Call the REST API from your server (examples below). A TypeScript SDK (`@desk2app/sdk`) is coming to npm. Until then, use `fetch` or `curl`.
+4. Call the REST API from your server (examples below). Or use the TypeScript SDK: `npm install @desk2app/sdk` ([npm](https://www.npmjs.com/package/@desk2app/sdk)), which also has `verifyWebhook`.
 
 ### Let a logged-in user connect their phone
 
@@ -79,7 +79,7 @@ const req = await d2a.approvals.request({
 ```
 
 ```ts
-// verifyWebhook = HMAC-SHA256 over "<t>.<rawBody>" from the desk2app-signature header (SDK coming to npm)
+// verifyWebhook = HMAC-SHA256 over "<t>.<rawBody>" from the desk2app-signature header (or use verifyWebhook from @desk2app/sdk)
 import { verifyWebhook } from '@desk2app/sdk';
 // POST /api/desk2app/webhook — use the RAW body
 const event = await verifyWebhook(rawBody, req.headers['desk2app-signature'], process.env.DESK2APP_WEBHOOK_SECRET!);

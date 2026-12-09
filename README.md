@@ -42,7 +42,7 @@ The assistant registers your web app, verifies your domain, adds a "Connect mobi
 ## REST / SDK
 
 ```ts
-import { Desk2App } from './packages/sdk/src/index.ts';
+import { Desk2App } from '@desk2app/sdk'; // npm install @desk2app/sdk
 const d2a = new Desk2App({ apiKey: process.env.DESK2APP_API_KEY! });
 await d2a.notifications.send({ userId: 'user_123', title: 'New lead', body: 'Acme BV', deepLink: '/leads/42' });
 ```

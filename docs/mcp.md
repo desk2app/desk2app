@@ -91,8 +91,14 @@ For CI or unattended agents, you can send a token instead: `Authorization: Beare
 | `revoke_project_connection` | Disconnect a user's phones (asks for confirmation) |
 | `get_integration_instructions` | Step-by-step guide plus code for your framework |
 
-## Not yet available
+## Local (stdio) package
 
-- A local npm package (stdio). The hosted server covers the same tools.
+Most clients work with the hosted URL above. If yours only supports local (stdio) servers, use the npm package [`@desk2app/mcp`](https://www.npmjs.com/package/@desk2app/mcp):
+
+```bash
+claude mcp add desk2app -- npx -y @desk2app/mcp
+```
+
+The `login` tool shows a link; you approve access in your browser. Credentials are stored locally, never in the chat.
 
 More: [quickstart](/docs/quickstart) · [OpenAPI](https://desk2app.digeo.nl/openapi.json) · [llms.txt](/llms.txt)
