@@ -2,9 +2,27 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.desk2app/mcp",
   "title": "desk2app",
-  "description": "Put AI-built web apps on iPhone: push notifications that deep-link, Face ID approvals, QR pairing.",
-  "version": "1.1.0",
+  "description": "Push notifications to your iPhone and Face ID approvals for your web apps, automations and agents.",
+  "version": "1.2.0",
   "websiteUrl": "https://desk2app.com",
-  "repository": { "url": "https://github.com/desk2app/desk2app", "source": "github" },
-  "remotes": [ { "type": "streamable-http", "url": "https://desk2app.com/mcp" } ]
+  "repository": {
+    "url": "https://github.com/desk2app/desk2app",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://desk2app.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@desk2app/mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
 }

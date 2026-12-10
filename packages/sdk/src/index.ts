@@ -10,8 +10,9 @@ export interface Desk2AppOptions {
 }
 
 export interface SendNotificationInput {
-  /** Your own user id for the recipient (the same id you used when creating the pairing link). */
-  userId: string;
+  /** Your own user id for the recipient (the same id you used when creating the pairing link).
+   *  For a project of type "system" (automation without a website) you may leave it out to reach everyone connected. */
+  userId?: string;
   title: string;
   body?: string;
   /** Path inside your portal, e.g. "/leads/123". Must be on your verified domain. */

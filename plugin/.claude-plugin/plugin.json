@@ -1,7 +1,7 @@
 {
   "name": "desk2app",
-  "version": "1.1.0",
-  "description": "Put your web apps, automations and AI agents on iPhone/iPad with desk2app: push notifications that deep-link, Face ID approvals, QR pairing. Includes the desk2app MCP server and a skill.",
+  "version": "1.1.1",
+  "description": "Put your web apps, automations and AI agents on iPhone/iPad with desk2app. Includes the desk2app MCP server, whose tools can create projects, create server keys and pairing links (grant access), send push notifications and Face ID approval requests, and revoke a person's phone from a project; plus a skill. See README for every tool.",
   "author": {
     "name": "DIGEO",
     "email": "info@digeo.nl",

@@ -4,6 +4,17 @@
 
 > **Before you start.** In your [desk2app dashboard](https://desk2app.digeo.nl/dashboard), choose **Add a system without a website**, give it a name, then **Create server key** and **Show pairing code**. Scan the code with the [desk2app app](https://apps.apple.com/app/desk2app/id6843775882) on your iPhone. Store the key as `DESK2APP_API_KEY` in your tool's secrets. Never paste it into a public workflow or repository.
 
+## The quickest way: the desk2app node
+
+In n8n, go to **Settings → Community nodes → Install** and enter `n8n-nodes-desk2app`. Then add the **desk2app** node to any workflow:
+
+- **Notification → Send**: push notification with title, text, optional link and priority.
+- **Approval → Request** and **Approval → Get**: ask for approval with Face ID and read the decision.
+
+Create a **desk2app API** credential with your server key. The node also works as a tool for n8n AI Agents, so an agent can ask you before it acts. Source: [desk2app/n8n-nodes-desk2app](https://github.com/desk2app/n8n-nodes-desk2app). Prefer an importable example? Use the [example workflow](https://github.com/desk2app/examples/tree/main/n8n).
+
+Without the node, a plain **HTTP Request** node works too:
+
 ## Send a notification
 
 Add an **HTTP Request** node:

@@ -2,6 +2,13 @@
 
 All notable changes to desk2app (hosted service, iOS app, SDK and MCP server).
 
+## 2026-12-10
+- **Systems without a website**: n8n flows, cron jobs, GitHub Actions and agents can send notifications and approval requests (`type: "system"`, `userId` optional).
+- n8n community node `n8n-nodes-desk2app`, GitHub Action `desk2app/notify-action`, examples repo `desk2app/examples`.
+- `@desk2app/sdk` 1.0.1 and `@desk2app/mcp` 1.0.1.
+- Claude Code plugin 1.1.1: README lists every MCP tool and what it can send, grant or revoke.
+- iOS app: "Build your own" section in Settings.
+
 ## 2026-12-09
 - Website moved to **desk2app.com**; the hosted MCP server is now `https://desk2app.com/mcp` (the old address keeps working).
 - `@desk2app/sdk` 1.0.0 and `@desk2app/mcp` 1.0.0 published on npm.
