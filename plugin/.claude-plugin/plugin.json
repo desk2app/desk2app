@@ -22,5 +22,7 @@
     "notifications",
     "push-notifications",
     "web-app"
-  ]
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://desk2app.com/privacy"
 }
