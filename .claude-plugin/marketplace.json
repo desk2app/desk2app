@@ -11,8 +11,8 @@
     {
       "name": "desk2app",
       "source": "./plugin",
-      "description": "Connect the desk2app MCP server and skill: make a web app, CRM or client portal available on iPhone/iPad with push notifications, deep links and Face ID approvals.",
-      "version": "1.1.0",
+      "description": "desk2app MCP server and skill: put a web app, automation or client portal on iPhone/iPad. The server's tools can send push notifications and Face ID approval requests, create server keys and pairing links (grant access) and disconnect a person's phones (revoke access). See plugin/README.md.",
+      "version": "1.1.1",
       "category": "productivity",
       "homepage": "https://desk2app.com"
     }
