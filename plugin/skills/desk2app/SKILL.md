@@ -1,6 +1,6 @@
 ---
 name: desk2app
-description: Make a web app, CRM, dashboard or client portal available on iPhone/iPad with desk2app — push notifications that deep-link into the app, Face ID approvals for actions an AI agent wants to take, and pairing a phone by QR code. Use when the user wants their own web software on their phone, wants push notifications from their web app, or wants a human to approve agent actions.
+description: Put the user's own web apps, automations and AI agents on their iPhone/iPad with desk2app — push notifications that deep-link into the app, Face ID approvals for actions an agent or workflow wants to take, and pairing a phone by QR code. Use when the user says "use desk2app", wants their web app/CRM/dashboard/portal on their phone, wants push notifications from their app, script, cron job, n8n/Zapier/GitHub Actions workflow or agent, or wants a human to approve an action from their phone.
 ---
 
 # desk2app integration
@@ -17,6 +17,10 @@ desk2app is one iOS app (App Store) that opens the user's own web apps as tiles,
 6. Send notifications where events happen: `notifications.send({ userId, title, body, deepLink: '/path' })`. Keep sensitive data out of title and body.
 7. For approvals: `approvals.request({...})` and handle the signed webhook with `verifyWebhook(rawBody, signatureHeader, DESK2APP_WEBHOOK_SECRET)`. Only act after an `approved` decision.
 8. Finish with `send_test_notification` and `check_integration_status` until it reports `ready: true`.
+
+## Systems without a website (automations, scripts, AI agents)
+
+For n8n, Zapier, Make, GitHub Actions, cron jobs or an agent without its own web page: `create_project` with `type: "system"` (no url, no domain verification). The user creates a server key and pairs their phone in the dashboard. Then `POST /v1/notifications {title, body}` (without `userId` it reaches everyone connected) or `POST /v1/approvals` and poll `GET /v1/approvals/<id>` until `status` is not `pending`. GitHub Actions: `uses: desk2app/notify-action@v1`. Examples: https://github.com/desk2app/examples.
 
 ## Rules
 

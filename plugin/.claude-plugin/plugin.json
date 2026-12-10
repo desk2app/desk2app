@@ -1,10 +1,26 @@
 {
   "name": "desk2app",
-  "version": "1.0.0",
-  "description": "Make a web app, CRM or client portal available on iPhone/iPad with desk2app: push notifications that deep-link, Face ID approvals for AI-agent actions, pairing by QR code.",
-  "author": { "name": "DIGEO", "email": "info@digeo.nl", "url": "https://digeo.nl" },
+  "version": "1.1.0",
+  "description": "Put your web apps, automations and AI agents on iPhone/iPad with desk2app: push notifications that deep-link, Face ID approvals, QR pairing. Includes the desk2app MCP server and a skill.",
+  "author": {
+    "name": "DIGEO",
+    "email": "info@digeo.nl",
+    "url": "https://digeo.nl"
+  },
   "homepage": "https://desk2app.com",
   "repository": "https://github.com/desk2app/desk2app",
   "license": "MIT",
-  "keywords": ["mobile", "push-notifications", "ios", "approvals", "face-id", "mcp", "web-app"]
+  "keywords": [
+    "agents",
+    "approvals",
+    "automation",
+    "face-id",
+    "ios",
+    "mcp",
+    "mobile",
+    "n8n",
+    "notifications",
+    "push-notifications",
+    "web-app"
+  ]
 }
