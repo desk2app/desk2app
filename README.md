@@ -37,7 +37,7 @@ VS Code (`.vscode/mcp.json`):
 /plugin install desk2app@desk2app
 ```
 
-It is listed in the official MCP Registry as `com.desk2app/mcp` and on [Glama](https://glama.ai/mcp/connectors/nl.digeo.desk2app/mcp), where you can browse its tools and test it with the [MCP Inspector](https://glama.ai/mcp/inspector). More clients (Codex, Windsurf, Lovable, Bolt, Replit): [docs/mcp.md](docs/mcp.md).
+It is listed in the official MCP Registry as `com.desk2app/mcp` and on [Glama](https://glama.ai/mcp/connectors/com.desk2app/mcp), where you can browse its tools and test it with the [MCP Inspector](https://glama.ai/mcp/inspector). More clients (Codex, Windsurf, Lovable, Bolt, Replit): [docs/mcp.md](docs/mcp.md).
 
 The assistant registers your web app, verifies your domain, adds a "Connect mobile app" button (QR code) and sends a test notification. You never paste API keys into the chat.
 
@@ -56,7 +56,7 @@ const d2a = new Desk2App({ apiKey: process.env.DESK2APP_API_KEY! });
 await d2a.notifications.send({ userId: 'user_123', title: 'New lead', body: 'Acme BV', deepLink: '/leads/42' });
 ```
 
-Full API: [docs/quickstart.md](docs/quickstart.md) and [OpenAPI](https://desk2app.digeo.nl/openapi.json). Never put the API key in frontend code.
+Full API: [docs/quickstart.md](docs/quickstart.md) and [OpenAPI](https://desk2app.com/openapi.json). Never put the API key in frontend code.
 
 ## Examples
 
@@ -66,6 +66,21 @@ Full API: [docs/quickstart.md](docs/quickstart.md) and [OpenAPI](https://desk2ap
 ## Integrations
 
 [Lovable](docs/integrations/lovable.md) · [Bolt](docs/integrations/bolt.md) · [Replit](docs/integrations/replit.md) · [Base44](docs/integrations/base44.md) · [Claude Code](docs/integrations/claude-code.md) · [Cursor](docs/integrations/cursor.md) · [Codex](docs/integrations/codex.md) · [n8n](docs/integrations/n8n.md) · [Zapier/Make](docs/integrations/zapier-make.md) · [GitHub Actions](docs/integrations/github-actions.md) · [cron](docs/integrations/cron.md)
+
+## Questions people ask
+
+- [13 ways to send push to your iPhone](https://desk2app.com/blog/push-notifications-iphone-options-compared)
+- [What push notification services cost in 2026](https://desk2app.com/answers/push-notification-service-pricing)
+- [What it costs to turn a web app into an iPhone app](https://desk2app.com/answers/cost-to-turn-web-app-into-iphone-app)
+- [Lovable app on iPhone without the App Store](https://desk2app.com/answers/lovable-app-on-iphone-without-app-store)
+- [Push notifications from a Bolt app](https://desk2app.com/answers/push-notifications-bolt-app)
+- [Web push not working on iPhone: causes and alternatives](https://desk2app.com/answers/web-push-not-working-iphone)
+- [Make a push notification open the right page](https://desk2app.com/answers/push-notification-deep-link-right-page)
+- [Approve an AI agent's actions from your phone](https://desk2app.com/answers/approve-ai-agent-actions-from-phone)
+- [Phone alerts and approvals for Claude Code and Codex](https://desk2app.com/answers/coding-agent-notify-and-approve-from-phone)
+- [MCP servers for push notifications compared](https://desk2app.com/answers/mcp-server-push-notifications-phone)
+- [Give clients your portal on their phone](https://desk2app.com/answers/client-portal-mobile-app-for-clients)
+- [Internal tool on iPhone without building an app](https://desk2app.com/answers/internal-tool-without-building-ios-app)
 
 ## Pricing
 
